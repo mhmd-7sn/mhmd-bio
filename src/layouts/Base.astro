@@ -1,0 +1,97 @@
+---
+import '../styles/global.css';
+import '@fontsource/fraunces/latin-500.css';
+import '@fontsource/fraunces/latin-600.css';
+import '@fontsource/fraunces/latin-600-italic.css';
+import '@fontsource/outfit/latin-400.css';
+import '@fontsource/outfit/latin-500.css';
+import '@fontsource/outfit/latin-600.css';
+import '@fontsource/alexandria/arabic-600.css';
+import '@fontsource/alexandria/arabic-700.css';
+import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+import '@fontsource/ibm-plex-sans-arabic/arabic-500.css';
+import fraunces from '@fontsource/fraunces/files/fraunces-latin-600-normal.woff2?url';
+import frauncesItalic from '@fontsource/fraunces/files/fraunces-latin-600-italic.woff2?url';
+import alexandria from '@fontsource/alexandria/files/alexandria-arabic-700-normal.woff2?url';
+import type { SiteCopy } from '../content/i18n';
+
+interface Props {
+  copy: SiteCopy;
+}
+
+const { copy } = Astro.props;
+const site = Astro.site ?? new URL('https://mhmd.7sn.co');
+const canonical = new URL(Astro.url.pathname, site);
+const ogImage = new URL(copy.locale === 'ar' ? '/og/og-ar.jpg' : '/og/og-en.jpg', site);
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Mohammad Hassan',
+  alternateName: 'محمد حسن',
+  url: 'https://mhmd.7sn.co/',
+  jobTitle: copy.locale === 'ar' ? 'معلّق مالي' : 'Finance commentator',
+  description: copy.meta.description,
+  sameAs: ['https://x.com/mhmd7sn'],
+  image: ogImage.href,
+};
+---
+
+<!doctype html>
+<html lang={copy.htmlLang} dir={copy.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{copy.meta.title}</title>
+    <meta name="description" content={copy.meta.description} />
+    <link rel="canonical" href={canonical.href} />
+    <link rel="alternate" hreflang="en" href="https://mhmd.7sn.co/" />
+    <link rel="alternate" hreflang="ar" href="https://mhmd.7sn.co/ar/" />
+    <link rel="alternate" hreflang="x-default" href="https://mhmd.7sn.co/" />
+    <meta name="theme-color" content="#002d1e" />
+    <meta name="robots" content="index,follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mohammad Hassan" />
+    <meta property="og:title" content={copy.meta.title} />
+    <meta property="og:description" content={copy.meta.description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={ogImage.href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={copy.meta.ogAlt} />
+    <meta property="og:locale" content={copy.ogLocale} />
+    <meta property="og:locale:alternate" content={copy.locale === 'ar' ? 'en_US' : 'ar_AR'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={copy.meta.title} />
+    <meta name="twitter:description" content={copy.meta.description} />
+    <meta name="twitter:image" content={ogImage.href} />
+    <meta name="twitter:image:alt" content={copy.meta.ogAlt} />
+    <meta name="twitter:creator" content="@mhmd7sn" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    {
+      copy.locale === 'en' ? (
+        <>
+          <link rel="preload" href={fraunces} as="font" type="font/woff2" crossorigin />
+          <link rel="preload" href={frauncesItalic} as="font" type="font/woff2" crossorigin />
+        </>
+      ) : (
+        <link rel="preload" href={alexandria} as="font" type="font/woff2" crossorigin />
+      )
+    }
+    <script is:inline>
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('reduce-motion');
+      }
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+  </head>
+  <body>
+    <slot />
+    <script>
+      import { boot } from '../scripts/boot';
+      boot();
+    </script>
+  </body>
+</html>
