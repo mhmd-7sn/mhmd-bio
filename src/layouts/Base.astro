@@ -17,9 +17,14 @@ import type { SiteCopy } from '../content/i18n';
 
 interface Props {
   copy: SiteCopy;
+  title?: string;
+  description?: string;
+  paths?: { en: string; ar: string };
 }
 
-const { copy } = Astro.props;
+const { copy, paths = { en: '/', ar: '/ar/' } } = Astro.props;
+const title = Astro.props.title ?? copy.meta.title;
+const description = Astro.props.description ?? copy.meta.description;
 const site = Astro.site ?? new URL('https://mhmd.7sn.co');
 const canonical = new URL(Astro.url.pathname, site);
 const ogImage = new URL(copy.locale === 'ar' ? '/og/og-ar.jpg' : '/og/og-en.jpg', site);
@@ -41,18 +46,18 @@ const person = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{copy.meta.title}</title>
-    <meta name="description" content={copy.meta.description} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
     <link rel="canonical" href={canonical.href} />
-    <link rel="alternate" hreflang="en" href="https://mhmd.7sn.co/" />
-    <link rel="alternate" hreflang="ar" href="https://mhmd.7sn.co/ar/" />
-    <link rel="alternate" hreflang="x-default" href="https://mhmd.7sn.co/" />
+    <link rel="alternate" hreflang="en" href={new URL(paths.en, site).href} />
+    <link rel="alternate" hreflang="ar" href={new URL(paths.ar, site).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(paths.en, site).href} />
     <meta name="theme-color" content="#002d1e" />
     <meta name="robots" content="index,follow" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Mohammad Hassan" />
-    <meta property="og:title" content={copy.meta.title} />
-    <meta property="og:description" content={copy.meta.description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical.href} />
     <meta property="og:image" content={ogImage.href} />
     <meta property="og:image:width" content="1200" />
@@ -61,8 +66,8 @@ const person = {
     <meta property="og:locale" content={copy.ogLocale} />
     <meta property="og:locale:alternate" content={copy.locale === 'ar' ? 'en_US' : 'ar_AR'} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={copy.meta.title} />
-    <meta name="twitter:description" content={copy.meta.description} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage.href} />
     <meta name="twitter:image:alt" content={copy.meta.ogAlt} />
     <meta name="twitter:creator" content="@mhmd7sn" />

@@ -327,7 +327,7 @@ html[lang="ar"] .name-last {
 }
 
 .lede {
-  max-width: 28rem;
+  max-width: 38rem;
   margin-top: 1.35rem;
   color: var(--ink);
   font-size: clamp(1.05rem, 2vw, 1.3rem);
@@ -398,29 +398,6 @@ html[lang="ar"] .name-last {
   object-position: center 15%;
 }
 
-.seen-intro {
-  display: grid;
-  grid-template-columns: minmax(240px, 420px) minmax(0, 1fr);
-  gap: 2rem 3rem;
-  align-items: end;
-}
-
-.still {
-  margin: 0;
-}
-
-.still-frame {
-  padding: 0.55rem;
-  background: linear-gradient(160deg, rgba(244, 241, 234, 0.2), rgba(216, 166, 73, 0.35));
-}
-
-.still-frame img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.still figcaption,
 .shot figcaption {
   margin-top: 0.75rem;
   color: var(--gold-soft);
@@ -548,7 +525,7 @@ html[lang="ar"] .name-last {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   border-block: 1px solid var(--line);
 }
 
@@ -659,9 +636,17 @@ html[lang="ar"] .topic h3 {
 }
 
 .shot-studio {
-  grid-column: 1 / -1;
-  width: min(100%, 880px);
-  margin-inline-start: auto;
+  width: 100%;
+}
+
+.shot-portrait {
+  width: min(100%, 380px);
+}
+
+.shot-portrait img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 30%;
 }
 
 .shot-frame {
@@ -824,7 +809,6 @@ html[lang="ar"] .cred h3 {
   }
 
   .hero-inner,
-  .seen-intro,
   .rafaah-grid,
   .cred-grid,
   .gallery-grid,
@@ -833,15 +817,7 @@ html[lang="ar"] .cred h3 {
   }
 
   .stats-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .stats-grid li + li {
-    border-inline-start: 0;
-  }
-
-  .stats-grid li:nth-child(odd) {
-    border-inline-end: 1px solid var(--line);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .shot-cnbc {
@@ -863,11 +839,8 @@ html[lang="ar"] .cred h3 {
     grid-template-columns: 1fr;
   }
 
-  .stats-grid li:nth-child(odd) {
-    border-inline-end: 0;
-  }
-
   .stats-grid li + li {
+    border-inline-start: 0;
     border-top: 1px solid var(--line);
   }
 
@@ -919,4 +892,75 @@ html[lang="ar"] .cred h3 {
   .topic {
     transition: none;
   }
+}
+
+/* Legal pages (mhmd7sn on ChatGPT) */
+.legal {
+  padding-block: calc(var(--header) + clamp(2.5rem, 7vw, 5rem)) clamp(3rem, 8vw, 6rem);
+}
+
+.legal-wrap {
+  max-width: 46rem;
+}
+
+.legal-kicker {
+  color: var(--gold);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+}
+
+html[lang="ar"] .legal-kicker {
+  letter-spacing: 0;
+  font-size: 0.95rem;
+}
+
+.legal h1 {
+  font-size: clamp(2.8rem, 8vw, 4.6rem);
+}
+
+.legal-updated {
+  margin-top: 0.9rem;
+  color: var(--ink-dim);
+  font-size: 0.92rem;
+}
+
+.legal-intro {
+  margin-top: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(1.08rem, 2vw, 1.25rem);
+  line-height: 1.6;
+}
+
+.legal section {
+  padding-block: 1.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.legal h2 {
+  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+  margin-bottom: 0.75rem;
+}
+
+.legal section p {
+  color: var(--ink-dim);
+  line-height: 1.7;
+}
+
+.legal section p + p {
+  margin-top: 0.9rem;
+}
+
+.legal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+}
+
+.nav-links a[aria-current="page"] {
+  color: var(--gold);
 }

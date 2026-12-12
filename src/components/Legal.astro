@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import { copy as siteCopy, type Locale } from '../content/i18n';
+import { legal, legalUi, supportEmail, type LegalSlug } from '../content/legal';
+
+interface Props {
+  locale: Locale;
+  slug: LegalSlug;
+}
+
+const { locale, slug } = Astro.props;
+const copy = siteCopy[locale];
+const page = legal[locale][slug];
+const ui = legalUi[locale];
+const prefix = locale === 'en' ? '/' : '/ar/';
+const paths = { en: `/${slug}/`, ar: `/ar/${slug}/` };
+const otherHref = locale === 'en' ? paths.ar : paths.en;
+const slugs: LegalSlug[] = ['terms', 'privacy', 'support'];
+const mailto = `mailto:${supportEmail}?subject=${encodeURIComponent(ui.emailSubject)}`;
+---
+
+<Base copy={copy} title={page.title} description={page.description} paths={paths}>
+  <a class="skip" href="#content">{copy.skip}</a>
+  <header class="site-header is-scrolled">
+    <a class="brand" href={prefix}>
+      <img src="/icons/icon-192.png" width="36" height="36" alt="" />
+      <span>{locale === 'ar' ? 'محمد حسن' : 'Mohammad Hassan'}</span>
+    </a>
+    <nav class="nav-links" aria-label={locale === 'ar' ? 'التنقل' : 'Primary'}>
+      {slugs.map((s) => (
+        <a href={`${prefix}${s}/`} aria-current={s === slug ? 'page' : undefined}>{ui.nav[s]}</a>
+      ))}
+      <span class="lang">
+        {
+          locale === 'en' ? (
+            <>
+              <span lang="en" aria-current="true">EN</span>
+              <a href={otherHref} hreflang="ar" lang="ar" aria-label={copy.nav.langLabel}>ع</a>
+            </>
+          ) : (
+            <>
+              <a href={otherHref} hreflang="en" lang="en" aria-label={copy.nav.langLabel}>EN</a>
+              <span lang="ar" aria-current="true">ع</span>
+            </>
+          )
+        }
+      </span>
+    </nav>
+  </header>
+
+  <main id="content" class="legal">
+    <div class="wrap legal-wrap">
+      <p class="legal-kicker">{ui.kicker}</p>
+      <h1 class="display">{ui.nav[slug]}</h1>
+      <p class="legal-updated">{ui.updated}</p>
+      <p class="legal-intro">{page.intro}</p>
+      {
+        page.sections.map((section) => (
+          <section>
+            <h2>{section.heading}</h2>
+            {section.body.map((para) => <p>{para}</p>)}
+          </section>
+        ))
+      }
+      <div class="legal-actions">
+        <a class="btn btn-gold" href={mailto}>{ui.emailCta} <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href={prefix}>{ui.back}</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>{copy.footer.rights}</p>
+      <nav class="footer-nav" aria-label={locale === 'ar' ? 'تذييل' : 'Footer'}>
+        {slugs.map((s) => <a href={`${prefix}${s}/`}>{ui.nav[s]}</a>)}
+      </nav>
+    </div>
+  </footer>
+</Base>

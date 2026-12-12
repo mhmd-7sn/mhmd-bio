@@ -14,10 +14,31 @@ interface Props {
 
 const { copy } = Astro.props;
 const otherHref = copy.locale === 'en' ? '/ar/' : '/';
+const prefix = copy.locale === 'en' ? '/' : '/ar/';
 const shots = {
   cnbc: cnbcOnAir,
   'azhari-air': azhariOnAir,
   'azhari-studio': azhariStudio,
+  'cnbc-portrait': cnbcPortrait,
+} as const;
+const shotClass = {
+  cnbc: 'shot-cnbc',
+  'azhari-air': 'shot-azhari',
+  'azhari-studio': 'shot-studio',
+  'cnbc-portrait': 'shot-portrait',
+} as const;
+const shotParallax = { cnbc: '18', 'azhari-air': '14', 'azhari-studio': '10', 'cnbc-portrait': '14' } as const;
+const shotWidths = {
+  cnbc: [480, 720, 1100],
+  'azhari-air': [480, 800, 1400],
+  'azhari-studio': [640, 960, 1600],
+  'cnbc-portrait': [480, 720, 960],
+} as const;
+const shotSizes = {
+  cnbc: '(min-width: 860px) 52vw, 92vw',
+  'azhari-air': '(min-width: 860px) 36vw, 92vw',
+  'azhari-studio': '(min-width: 860px) 52vw, 92vw',
+  'cnbc-portrait': '(min-width: 860px) 36vw, 92vw',
 } as const;
 ---
 
@@ -76,7 +97,6 @@ const shots = {
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="hero-inner" id="top">
         <div class="hero-copy">
-          <p class="eyebrow">{copy.hero.eyebrow}</p>
           <h1>
             <span class="name-line">{copy.hero.first}</span>
             <span class="name-line name-last">{copy.hero.last}</span>
@@ -108,19 +128,8 @@ const shots = {
     </section>
 
     <section class="section seen" id="seen" aria-labelledby="seen-title">
-      <div class="wrap seen-intro">
-        <figure class="still" data-reveal>
-          <div class="still-frame">
-            <Photo
-              src={cnbcPortrait}
-              alt={copy.seen.portraitAlt}
-              widths={[480, 720, 960]}
-              sizes="(min-width: 860px) 38vw, 92vw"
-            />
-          </div>
-          <figcaption>{copy.seen.caption}</figcaption>
-        </figure>
-        <h2 class="display seen-title" id="seen-title">{copy.seen.title}</h2>
+      <div class="wrap">
+        <h2 class="display seen-title" id="seen-title" data-reveal>{copy.seen.title}</h2>
       </div>
       <div class="marquee">
         <div class="marquee-bar">
@@ -159,8 +168,10 @@ const shots = {
     </section>
 
     <section class="section stats" id="stats" aria-labelledby="stats-title">
-      <h2 class="sr-only" id="stats-title">{copy.stats.title}</h2>
       <div class="wrap">
+        <div class="section-rule">
+          <h2 id="stats-title">{copy.stats.title}</h2>
+        </div>
         <ol class="stats-grid">
           {
             copy.stats.items.map((item) => (
@@ -210,27 +221,10 @@ const shots = {
         <div class="gallery-grid">
           {
             copy.gallery.shots.map((shot) => (
-              <figure class:list={['shot', `shot-${shot.key === 'cnbc' ? 'cnbc' : shot.key === 'azhari-studio' ? 'studio' : 'azhari'}`]} data-reveal>
+              <figure class:list={['shot', shotClass[shot.key]]} data-reveal>
                 <div class="shot-frame">
-                  <div class="shot-parallax" data-parallax={shot.key === 'azhari-studio' ? '10' : shot.key === 'cnbc' ? '18' : '14'}>
-                    <Photo
-                      src={shots[shot.key]}
-                      alt={shot.alt}
-                      widths={
-                        shot.key === 'azhari-studio'
-                          ? [640, 960, 1600]
-                          : shot.key === 'cnbc'
-                            ? [480, 720, 1100]
-                            : [480, 800, 1400]
-                      }
-                      sizes={
-                        shot.key === 'azhari-studio'
-                          ? '(min-width: 860px) 72vw, 92vw'
-                          : shot.key === 'cnbc'
-                            ? '(min-width: 860px) 52vw, 92vw'
-                            : '(min-width: 860px) 36vw, 92vw'
-                      }
-                    />
+                  <div class="shot-parallax" data-parallax={shotParallax[shot.key]}>
+                    <Photo src={shots[shot.key]} alt={shot.alt} widths={[...shotWidths[shot.key]]} sizes={shotSizes[shot.key]} />
                   </div>
                 </div>
                 <figcaption>{shot.caption}</figcaption>
@@ -295,6 +289,9 @@ const shots = {
           {copy.footer.rafaah}
           <span class="sr-only"> ({copy.newTab})</span>
         </a>
+        <a href={`${prefix}terms/`}>{copy.footer.terms}</a>
+        <a href={`${prefix}privacy/`}>{copy.footer.privacy}</a>
+        <a href={`${prefix}support/`}>{copy.footer.support}</a>
       </nav>
     </div>
   </footer>

@@ -18,7 +18,6 @@ export interface SiteCopy {
   newTab: string;
   nav: { topics: string; onAir: string; rafaah: string; langLabel: string };
   hero: {
-    eyebrow: string;
     first: string;
     last: string;
     lede: string;
@@ -28,8 +27,6 @@ export interface SiteCopy {
   };
   seen: {
     title: string;
-    caption: string;
-    portraitAlt: string;
     pause: string;
     play: string;
     logos: LogoItem[];
@@ -44,7 +41,7 @@ export interface SiteCopy {
   };
   gallery: {
     title: string;
-    shots: { key: 'cnbc' | 'azhari-air' | 'azhari-studio'; caption: string; alt: string }[];
+    shots: { key: 'cnbc' | 'azhari-air' | 'azhari-studio' | 'cnbc-portrait'; caption: string; alt: string }[];
   };
   rafaah: {
     eyebrow: string;
@@ -57,7 +54,7 @@ export interface SiteCopy {
     title: string;
     items: { name: string; detail: string; logo: string; logoAlt: string; width: number; height: number }[];
   };
-  footer: { rights: string; x: string; rafaah: string };
+  footer: { rights: string; x: string; rafaah: string; terms: string; privacy: string; support: string };
 }
 
 const xUrl = 'https://x.com/mhmd7sn';
@@ -86,18 +83,15 @@ export const copy = {
       langLabel: 'العربية',
     },
     hero: {
-      eyebrow: 'Finance commentator',
       first: 'Mohammad',
       last: 'Hassan',
-      lede: 'Investor educator and founder of RAFAAH.ai.',
+      lede: 'Wealth Management | Financial Markets | Founder of RAFAAH.ai',
       ctaX: 'Follow on X',
       ctaRafaah: 'RAFAAH.ai',
       portraitAlt: 'Mohammad Hassan in a dark suit, white shirt, and blue patterned tie',
     },
     seen: {
       title: 'As seen on',
-      caption: 'CNBC Arabia',
-      portraitAlt: 'Mohammad Hassan standing with arms crossed beside the CNBC Arabia logo',
       pause: 'Pause',
       play: 'Play',
       logos: [
@@ -109,12 +103,11 @@ export const copy = {
       ],
     },
     stats: {
-      title: 'At a glance',
+      title: 'Numbers tell the story',
       items: [
         { value: 0.3, decimals: 1, suffix: 'M+', label: 'Social presence across all channels', text: '0.3M+' },
-        { value: 52, decimals: 0, suffix: 'K', label: 'Followers on X', text: '52K' },
+        { value: 25, decimals: 0, suffix: 'M+', label: 'AED in assets under management', text: '25M+' },
         { value: 5, decimals: 0, suffix: '', label: 'TV networks', text: '5' },
-        { value: 2, decimals: 0, suffix: '', label: 'Professional certificates', text: '2' },
       ],
     },
     topics: {
@@ -144,10 +137,15 @@ export const copy = {
           caption: 'Azhari TV studio',
           alt: 'Mohammad Hassan with the host in the Azhari TV studio',
         },
+        {
+          key: 'cnbc-portrait',
+          caption: 'CNBC Arabia',
+          alt: 'Mohammad Hassan standing with arms crossed beside the CNBC Arabia logo',
+        },
       ],
     },
     rafaah: {
-      eyebrow: 'Now building',
+      eyebrow: 'What I am building',
       title: 'One picture of what you own.',
       body: 'RAFAAH.ai is the wealth-tracking app Mohammad is building. It brings stocks, cryptocurrency, real estate, precious metals, and cash into one view, in Arabic and English.',
       cta: 'Visit RAFAAH.ai',
@@ -178,6 +176,9 @@ export const copy = {
       rights: '© 2026 Mohammad Hassan',
       x: 'Follow on X',
       rafaah: 'RAFAAH.ai',
+      terms: 'Terms',
+      privacy: 'Privacy',
+      support: 'Support',
     },
   },
   ar: {
@@ -200,18 +201,15 @@ export const copy = {
       langLabel: 'English',
     },
     hero: {
-      eyebrow: 'معلّق مالي',
       first: 'محمد',
       last: 'حسن',
-      lede: 'مثقّف استثماري، ومؤسس تطبيق رفاهـ.',
+      lede: 'إدارة الثروات | الأسواق المالية | مؤسس رفاهـ',
       ctaX: 'تابعني على X',
       ctaRafaah: 'رفاهـ',
       portraitAlt: 'محمد حسن ببدلة داكنة وقميص أبيض وربطة عنق زرقاء منقوشة',
     },
     seen: {
       title: 'ظهرت على',
-      caption: 'CNBC عربية',
-      portraitAlt: 'محمد حسن واقف بجانب شعار CNBC عربية، وذراعاه متقاطعتان',
       pause: 'إيقاف',
       play: 'تشغيل',
       logos: [
@@ -223,12 +221,11 @@ export const copy = {
       ],
     },
     stats: {
-      title: 'لمحة',
+      title: 'الأرقام تروي القصة',
       items: [
         { value: 0.3, decimals: 1, suffix: 'M+', label: 'حضور عبر المنصات', text: '0.3M+' },
-        { value: 52, decimals: 0, suffix: 'K', label: 'متابع على X', text: '52K' },
+        { value: 25, decimals: 0, suffix: 'M+', label: 'درهم إماراتي أصول تحت الإدارة', text: '25M+' },
         { value: 5, decimals: 0, suffix: '', label: 'شبكات تلفزيونية', text: '5' },
-        { value: 2, decimals: 0, suffix: '', label: 'شهادات مهنية', text: '2' },
       ],
     },
     topics: {
@@ -246,10 +243,11 @@ export const copy = {
         { key: 'cnbc', caption: 'CNBC عربية', alt: 'محمد حسن على الهواء في CNBC عربية' },
         { key: 'azhari-air', caption: 'قناة أزهري', alt: 'محمد حسن يتحدث على قناة أزهري' },
         { key: 'azhari-studio', caption: 'استوديو قناة أزهري', alt: 'محمد حسن مع مقدمة البرنامج في استوديو قناة أزهري' },
+        { key: 'cnbc-portrait', caption: 'CNBC عربية', alt: 'محمد حسن واقف بجانب شعار CNBC عربية، وذراعاه متقاطعتان' },
       ],
     },
     rafaah: {
-      eyebrow: 'يبنيه الآن',
+      eyebrow: 'ما أبنيه',
       title: 'كل ثروتك. رؤية واحدة.',
       body: 'رفاهـ تطبيق لتتبع الثروة يبنيه محمد حسن. يجمع الأسهم والعملات الرقمية والعقارات والمعادن الثمينة والنقد في رؤية واحدة، بالعربية والإنجليزية.',
       cta: 'زيارة رفاهـ',
@@ -280,6 +278,9 @@ export const copy = {
       rights: '© 2026 محمد حسن',
       x: 'تابعني على X',
       rafaah: 'رفاهـ',
+      terms: 'الشروط',
+      privacy: 'الخصوصية',
+      support: 'الدعم',
     },
   },
 } satisfies Record<Locale, SiteCopy>;
