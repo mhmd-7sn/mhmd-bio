@@ -1,0 +1,301 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from './Photo.astro';
+import { links, type SiteCopy } from '../content/i18n';
+import suit from '../assets/suit-portrait.jpg';
+import cnbcPortrait from '../assets/cnbc-portrait.jpg';
+import cnbcOnAir from '../assets/cnbc-on-air.jpg';
+import azhariOnAir from '../assets/azhari-on-air.jpg';
+import azhariStudio from '../assets/azhari-studio.jpg';
+
+interface Props {
+  copy: SiteCopy;
+}
+
+const { copy } = Astro.props;
+const otherHref = copy.locale === 'en' ? '/ar/' : '/';
+const shots = {
+  cnbc: cnbcOnAir,
+  'azhari-air': azhariOnAir,
+  'azhari-studio': azhariStudio,
+} as const;
+---
+
+<Base copy={copy}>
+  <a class="skip" href="#content">{copy.skip}</a>
+  <header class="site-header">
+    <a class="brand" href="#top">
+      <img src="/icons/icon-192.png" width="36" height="36" alt="" />
+      <span>{copy.locale === 'ar' ? 'محمد حسن' : 'Mohammad Hassan'}</span>
+    </a>
+    <nav class="nav-links" aria-label={copy.locale === 'ar' ? 'التنقل' : 'Primary'}>
+      <a href="#topics">{copy.nav.topics}</a>
+      <a href="#on-air">{copy.nav.onAir}</a>
+      <a href="#rafaah">{copy.nav.rafaah}</a>
+      <span class="lang">
+        {
+          copy.locale === 'en' ? (
+            <>
+              <span lang="en" aria-current="true">EN</span>
+              <a href={otherHref} hreflang="ar" lang="ar" data-lang-switch aria-label={copy.nav.langLabel}>
+                ع
+              </a>
+            </>
+          ) : (
+            <>
+              <a href={otherHref} hreflang="en" lang="en" data-lang-switch aria-label={copy.nav.langLabel}>
+                EN
+              </a>
+              <span lang="ar" aria-current="true">ع</span>
+            </>
+          )
+        }
+      </span>
+    </nav>
+  </header>
+
+  <main id="content">
+    <section class="hero" id="hero" data-mode="static">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <svg class="hero-ribbon" viewBox="0 0 1200 700" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+        <path
+          d="M80 470 C 220 470, 280 340, 390 320 S 560 410, 680 250 S 900 90, 1120 140"
+          fill="none"
+          stroke="#d8a649"
+          stroke-width="18"
+          stroke-linecap="round"
+          opacity="0.22"></path>
+        <path
+          d="M80 470 C 220 470, 280 340, 390 320 S 560 410, 680 250 S 900 90, 1120 140"
+          fill="none"
+          stroke="#e1be7d"
+          stroke-width="2.5"
+          stroke-linecap="round"></path>
+      </svg>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-inner" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow">{copy.hero.eyebrow}</p>
+          <h1>
+            <span class="name-line">{copy.hero.first}</span>
+            <span class="name-line name-last">{copy.hero.last}</span>
+          </h1>
+          <p class="lede">{copy.hero.lede}</p>
+          <div class="cta-row">
+            <a class="btn btn-ghost" href={links.x} target="_blank" rel="noopener noreferrer me">
+              {copy.hero.ctaX}
+              <span class="sr-only"> ({copy.newTab})</span>
+            </a>
+            <a class="btn btn-gold" href={links.rafaah} target="_blank" rel="noopener noreferrer">
+              {copy.hero.ctaRafaah}
+              <span class="arrow" aria-hidden="true">→</span>
+              <span class="sr-only"> ({copy.newTab})</span>
+            </a>
+          </div>
+        </div>
+        <figure class="hero-portrait">
+          <Photo
+            src={suit}
+            alt={copy.hero.portraitAlt}
+            widths={[480, 720, 1024]}
+            sizes="(min-width: 860px) 38vw, 92vw"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </figure>
+      </div>
+    </section>
+
+    <section class="section seen" id="seen" aria-labelledby="seen-title">
+      <div class="wrap seen-intro">
+        <figure class="still" data-reveal>
+          <div class="still-frame">
+            <Photo
+              src={cnbcPortrait}
+              alt={copy.seen.portraitAlt}
+              widths={[480, 720, 960]}
+              sizes="(min-width: 860px) 38vw, 92vw"
+            />
+          </div>
+          <figcaption>{copy.seen.caption}</figcaption>
+        </figure>
+        <h2 class="display seen-title" id="seen-title">{copy.seen.title}</h2>
+      </div>
+      <div class="marquee">
+        <div class="marquee-bar">
+          <button
+            type="button"
+            class="marquee-toggle"
+            data-marquee-toggle
+            data-label-pause={copy.seen.pause}
+            data-label-play={copy.seen.play}
+            aria-pressed="false"
+          >
+            {copy.seen.pause}
+          </button>
+        </div>
+        <div class="marquee-viewport">
+          <div class="marquee-track">
+            {
+              [false, true].map((hidden) => (
+                <ul aria-hidden={hidden ? 'true' : undefined}>
+                  {copy.seen.logos.map((logo) => (
+                    <li class:list={['logo', logo.treatment]}>
+                      <img
+                        src={`/logos/${logo.file}`}
+                        alt={hidden ? '' : logo.alt}
+                        width={logo.width}
+                        height={logo.height}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section stats" id="stats" aria-labelledby="stats-title">
+      <h2 class="sr-only" id="stats-title">{copy.stats.title}</h2>
+      <div class="wrap">
+        <ol class="stats-grid">
+          {
+            copy.stats.items.map((item) => (
+              <li data-reveal>
+                <span
+                  class="stat-value"
+                  data-count
+                  data-to={item.value}
+                  data-decimals={item.decimals}
+                  data-suffix={item.suffix}
+                  aria-label={item.text}
+                >
+                  {item.text}
+                </span>
+                <span class="stat-label">{item.label}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section class="section topics" id="topics" aria-labelledby="topics-title">
+      <div class="wrap">
+        <div class="section-rule">
+          <h2 id="topics-title">{copy.topics.title}</h2>
+        </div>
+        <div class="topics-grid">
+          {
+            copy.topics.cards.map((card) => (
+              <article class="topic" data-tilt data-reveal>
+                <span class="topic-index">{card.index}</span>
+                <h3>{card.title}</h3>
+                <p>{card.text}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery" id="on-air" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <div class="section-rule">
+          <h2 id="gallery-title">{copy.gallery.title}</h2>
+        </div>
+        <div class="gallery-grid">
+          {
+            copy.gallery.shots.map((shot) => (
+              <figure class:list={['shot', `shot-${shot.key === 'cnbc' ? 'cnbc' : shot.key === 'azhari-studio' ? 'studio' : 'azhari'}`]} data-reveal>
+                <div class="shot-frame">
+                  <div class="shot-parallax" data-parallax={shot.key === 'azhari-studio' ? '10' : shot.key === 'cnbc' ? '18' : '14'}>
+                    <Photo
+                      src={shots[shot.key]}
+                      alt={shot.alt}
+                      widths={
+                        shot.key === 'azhari-studio'
+                          ? [640, 960, 1600]
+                          : shot.key === 'cnbc'
+                            ? [480, 720, 1100]
+                            : [480, 800, 1400]
+                      }
+                      sizes={
+                        shot.key === 'azhari-studio'
+                          ? '(min-width: 860px) 72vw, 92vw'
+                          : shot.key === 'cnbc'
+                            ? '(min-width: 860px) 52vw, 92vw'
+                            : '(min-width: 860px) 36vw, 92vw'
+                      }
+                    />
+                  </div>
+                </div>
+                <figcaption>{shot.caption}</figcaption>
+              </figure>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section rafaah" id="rafaah" aria-labelledby="rafaah-title">
+      <div class="wrap">
+        <div class="rafaah-grid" data-reveal>
+          <div class="rafaah-mark">
+            <img src="/logos/rafaah.png" width="640" height="640" alt={copy.rafaah.logoAlt} />
+          </div>
+          <div>
+            <p class="section-kicker">{copy.rafaah.eyebrow}</p>
+            <h2 class="display" id="rafaah-title">{copy.rafaah.title}</h2>
+            <p>{copy.rafaah.body}</p>
+            <a class="btn btn-gold" href={links.rafaah} target="_blank" rel="noopener noreferrer">
+              {copy.rafaah.cta}
+              <span class="arrow" aria-hidden="true">→</span>
+              <span class="sr-only"> ({copy.newTab})</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section credentials" id="credentials" aria-labelledby="cred-title">
+      <div class="wrap">
+        <div class="section-rule">
+          <h2 id="cred-title">{copy.credentials.title}</h2>
+        </div>
+        <div class="cred-grid">
+          {
+            copy.credentials.items.map((item) => (
+              <article class="cred" data-reveal>
+                <img src={`/logos/${item.logo}`} alt={item.logoAlt} width={item.width} height={item.height} />
+                <div>
+                  <h3>{item.name}</h3>
+                  <p>{item.detail}</p>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>{copy.footer.rights}</p>
+      <nav class="footer-nav" aria-label={copy.locale === 'ar' ? 'تذييل' : 'Footer'}>
+        <a href={links.x} target="_blank" rel="noopener noreferrer me">
+          {copy.footer.x}
+          <span class="sr-only"> ({copy.newTab})</span>
+        </a>
+        <a href={links.rafaah} target="_blank" rel="noopener noreferrer">
+          {copy.footer.rafaah}
+          <span class="sr-only"> ({copy.newTab})</span>
+        </a>
+      </nav>
+    </div>
+  </footer>
+</Base>

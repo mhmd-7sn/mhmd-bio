@@ -1,0 +1,285 @@
+export type Locale = 'en' | 'ar';
+
+export interface LogoItem {
+  file: string;
+  treatment: 'knockout' | 'plate';
+  width: number;
+  height: number;
+  alt: string;
+}
+
+export interface SiteCopy {
+  locale: Locale;
+  dir: 'ltr' | 'rtl';
+  htmlLang: 'en' | 'ar';
+  ogLocale: string;
+  meta: { title: string; description: string; ogAlt: string };
+  skip: string;
+  newTab: string;
+  nav: { topics: string; onAir: string; rafaah: string; langLabel: string };
+  hero: {
+    eyebrow: string;
+    first: string;
+    last: string;
+    lede: string;
+    ctaX: string;
+    ctaRafaah: string;
+    portraitAlt: string;
+  };
+  seen: {
+    title: string;
+    caption: string;
+    portraitAlt: string;
+    pause: string;
+    play: string;
+    logos: LogoItem[];
+  };
+  stats: {
+    title: string;
+    items: { value: number; decimals: number; suffix: string; label: string; text: string }[];
+  };
+  topics: {
+    title: string;
+    cards: { index: string; title: string; text: string }[];
+  };
+  gallery: {
+    title: string;
+    shots: { key: 'cnbc' | 'azhari-air' | 'azhari-studio'; caption: string; alt: string }[];
+  };
+  rafaah: {
+    eyebrow: string;
+    title: string;
+    body: string;
+    cta: string;
+    logoAlt: string;
+  };
+  credentials: {
+    title: string;
+    items: { name: string; detail: string; logo: string; logoAlt: string; width: number; height: number }[];
+  };
+  footer: { rights: string; x: string; rafaah: string };
+}
+
+const xUrl = 'https://x.com/mhmd7sn';
+const rafaahUrl = 'https://rafaah.ai';
+
+export const links = { x: xUrl, rafaah: rafaahUrl };
+
+export const copy = {
+  en: {
+    locale: 'en',
+    dir: 'ltr',
+    htmlLang: 'en',
+    ogLocale: 'en_US',
+    meta: {
+      title: 'Mohammad Hassan — Finance commentator',
+      description:
+        'Mohammad Hassan is a finance commentator, investor educator, and founder of RAFAAH.ai. On air across Al Jazeera, Al Arabiya, CNBC Arabia, Azhari TV, and Extra News.',
+      ogAlt: 'Mohammad Hassan, finance commentator and founder of RAFAAH.ai',
+    },
+    skip: 'Skip to content',
+    newTab: 'opens in a new tab',
+    nav: {
+      topics: 'Topics',
+      onAir: 'On air',
+      rafaah: 'RAFAAH',
+      langLabel: 'العربية',
+    },
+    hero: {
+      eyebrow: 'Finance commentator',
+      first: 'Mohammad',
+      last: 'Hassan',
+      lede: 'Investor educator and founder of RAFAAH.ai.',
+      ctaX: 'Follow on X',
+      ctaRafaah: 'RAFAAH.ai',
+      portraitAlt: 'Mohammad Hassan in a dark suit, white shirt, and blue patterned tie',
+    },
+    seen: {
+      title: 'As seen on',
+      caption: 'CNBC Arabia',
+      portraitAlt: 'Mohammad Hassan standing with arms crossed beside the CNBC Arabia logo',
+      pause: 'Pause',
+      play: 'Play',
+      logos: [
+        { file: 'aljazeera.svg', treatment: 'knockout', width: 477, height: 161, alt: 'Al Jazeera' },
+        { file: 'alarabiya.svg', treatment: 'knockout', width: 151, height: 100, alt: 'Al Arabiya' },
+        { file: 'cnbc-arabia.svg', treatment: 'knockout', width: 632, height: 332, alt: 'CNBC Arabia' },
+        { file: 'azhari.png', treatment: 'plate', width: 245, height: 246, alt: 'Azhari TV' },
+        { file: 'extra-news.png', treatment: 'plate', width: 320, height: 320, alt: 'Extra News' },
+      ],
+    },
+    stats: {
+      title: 'At a glance',
+      items: [
+        { value: 0.3, decimals: 1, suffix: 'M+', label: 'Social presence across all channels', text: '0.3M+' },
+        { value: 52, decimals: 0, suffix: 'K', label: 'Followers on X', text: '52K' },
+        { value: 5, decimals: 0, suffix: '', label: 'TV networks', text: '5' },
+        { value: 2, decimals: 0, suffix: '', label: 'Professional certificates', text: '2' },
+      ],
+    },
+    topics: {
+      title: 'What I talk about',
+      cards: [
+        { index: '01', title: 'Personal Finance', text: 'Everyday money choices, shaped into a plan you can live with.' },
+        { index: '02', title: 'Wealth Management', text: 'Everything you own, seen as one picture instead of scattered accounts.' },
+        { index: '03', title: 'Investing', text: 'Clear principles for putting money to work, without the noise.' },
+        { index: '04', title: 'Financial Markets', text: 'What is moving, why it matters, and how to read it.' },
+      ],
+    },
+    gallery: {
+      title: 'On air',
+      shots: [
+        {
+          key: 'cnbc',
+          caption: 'CNBC Arabia',
+          alt: 'Mohammad Hassan on air on CNBC Arabia',
+        },
+        {
+          key: 'azhari-air',
+          caption: 'Azhari TV',
+          alt: 'Mohammad Hassan speaking on Azhari TV',
+        },
+        {
+          key: 'azhari-studio',
+          caption: 'Azhari TV studio',
+          alt: 'Mohammad Hassan with the host in the Azhari TV studio',
+        },
+      ],
+    },
+    rafaah: {
+      eyebrow: 'Now building',
+      title: 'One picture of what you own.',
+      body: 'RAFAAH.ai is the wealth-tracking app Mohammad is building. It brings stocks, cryptocurrency, real estate, precious metals, and cash into one view, in Arabic and English.',
+      cta: 'Visit RAFAAH.ai',
+      logoAlt: 'RAFAAH.ai',
+    },
+    credentials: {
+      title: 'Credentials',
+      items: [
+        {
+          name: 'Université de Genève',
+          detail: 'Certificate · University of Geneva',
+          logo: 'unige.svg',
+          logoAlt: 'University of Geneva',
+          width: 250,
+          height: 72,
+        },
+        {
+          name: 'Corporate Finance Institute',
+          detail: 'Certificate',
+          logo: 'cfi.png',
+          logoAlt: 'Corporate Finance Institute',
+          width: 1000,
+          height: 351,
+        },
+      ],
+    },
+    footer: {
+      rights: '© 2026 Mohammad Hassan',
+      x: 'Follow on X',
+      rafaah: 'RAFAAH.ai',
+    },
+  },
+  ar: {
+    locale: 'ar',
+    dir: 'rtl',
+    htmlLang: 'ar',
+    ogLocale: 'ar_AR',
+    meta: {
+      title: 'محمد حسن — معلّق مالي',
+      description:
+        'محمد حسن معلّق مالي ومثقّف استثماري، ومؤسس تطبيق رفاهـ لتتبع الثروة. ظهر على الجزيرة والعربية وCNBC عربية وقناة أزهري وإكسترا نيوز.',
+      ogAlt: 'محمد حسن، معلّق مالي ومؤسس تطبيق رفاهـ',
+    },
+    skip: 'تخطَّ إلى المحتوى',
+    newTab: 'يُفتح في نافذة جديدة',
+    nav: {
+      topics: 'المحاور',
+      onAir: 'على الهواء',
+      rafaah: 'رفاه',
+      langLabel: 'English',
+    },
+    hero: {
+      eyebrow: 'معلّق مالي',
+      first: 'محمد',
+      last: 'حسن',
+      lede: 'مثقّف استثماري، ومؤسس تطبيق رفاهـ.',
+      ctaX: 'تابعني على X',
+      ctaRafaah: 'رفاهـ',
+      portraitAlt: 'محمد حسن ببدلة داكنة وقميص أبيض وربطة عنق زرقاء منقوشة',
+    },
+    seen: {
+      title: 'ظهرت على',
+      caption: 'CNBC عربية',
+      portraitAlt: 'محمد حسن واقف بجانب شعار CNBC عربية، وذراعاه متقاطعتان',
+      pause: 'إيقاف',
+      play: 'تشغيل',
+      logos: [
+        { file: 'aljazeera.svg', treatment: 'knockout', width: 477, height: 161, alt: 'الجزيرة' },
+        { file: 'alarabiya.svg', treatment: 'knockout', width: 151, height: 100, alt: 'العربية' },
+        { file: 'cnbc-arabia.svg', treatment: 'knockout', width: 632, height: 332, alt: 'CNBC عربية' },
+        { file: 'azhari.png', treatment: 'plate', width: 245, height: 246, alt: 'قناة أزهري' },
+        { file: 'extra-news.png', treatment: 'plate', width: 320, height: 320, alt: 'إكسترا نيوز' },
+      ],
+    },
+    stats: {
+      title: 'لمحة',
+      items: [
+        { value: 0.3, decimals: 1, suffix: 'M+', label: 'حضور عبر المنصات', text: '0.3M+' },
+        { value: 52, decimals: 0, suffix: 'K', label: 'متابع على X', text: '52K' },
+        { value: 5, decimals: 0, suffix: '', label: 'شبكات تلفزيونية', text: '5' },
+        { value: 2, decimals: 0, suffix: '', label: 'شهادات مهنية', text: '2' },
+      ],
+    },
+    topics: {
+      title: 'ما أتحدث عنه',
+      cards: [
+        { index: '01', title: 'المالية الشخصية', text: 'قرارات المال اليومية، مرتّبة في خطة يمكن العيش بها.' },
+        { index: '02', title: 'إدارة الثروة', text: 'ما تملكه كله في صورة واحدة، لا حسابات متفرقة.' },
+        { index: '03', title: 'الاستثمار', text: 'مبادئ واضحة لتوظيف المال، بعيدًا عن الضجيج.' },
+        { index: '04', title: 'الأسواق المالية', text: 'ماذا يتحرك، ولماذا يهم، وكيف تُقرأ الصورة.' },
+      ],
+    },
+    gallery: {
+      title: 'على الهواء',
+      shots: [
+        { key: 'cnbc', caption: 'CNBC عربية', alt: 'محمد حسن على الهواء في CNBC عربية' },
+        { key: 'azhari-air', caption: 'قناة أزهري', alt: 'محمد حسن يتحدث على قناة أزهري' },
+        { key: 'azhari-studio', caption: 'استوديو قناة أزهري', alt: 'محمد حسن مع مقدمة البرنامج في استوديو قناة أزهري' },
+      ],
+    },
+    rafaah: {
+      eyebrow: 'يبنيه الآن',
+      title: 'كل ثروتك. رؤية واحدة.',
+      body: 'رفاهـ تطبيق لتتبع الثروة يبنيه محمد حسن. يجمع الأسهم والعملات الرقمية والعقارات والمعادن الثمينة والنقد في رؤية واحدة، بالعربية والإنجليزية.',
+      cta: 'زيارة رفاهـ',
+      logoAlt: 'شعار رفاهـ',
+    },
+    credentials: {
+      title: 'الشهادات',
+      items: [
+        {
+          name: 'جامعة جنيف',
+          detail: 'شهادة · Université de Genève',
+          logo: 'unige.svg',
+          logoAlt: 'جامعة جنيف',
+          width: 250,
+          height: 72,
+        },
+        {
+          name: 'معهد التمويل المؤسسي',
+          detail: 'شهادة · CFI',
+          logo: 'cfi.png',
+          logoAlt: 'معهد التمويل المؤسسي',
+          width: 1000,
+          height: 351,
+        },
+      ],
+    },
+    footer: {
+      rights: '© 2026 محمد حسن',
+      x: 'تابعني على X',
+      rafaah: 'رفاهـ',
+    },
+  },
+} satisfies Record<Locale, SiteCopy>;
