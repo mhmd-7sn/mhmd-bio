@@ -69,10 +69,10 @@ export const copy = {
     htmlLang: 'en',
     ogLocale: 'en_US',
     meta: {
-      title: 'Mohammad Hassan — Finance commentator',
+      title: 'Mohammad Hassan — Wealth Management | Financial Markets | Founder of RAFAAH.ai',
       description:
-        'Mohammad Hassan is a finance commentator, investor educator, and founder of RAFAAH.ai. On air across Al Jazeera, Al Arabiya, CNBC Arabia, Azhari TV, and Extra News.',
-      ogAlt: 'Mohammad Hassan, finance commentator and founder of RAFAAH.ai',
+        'Mohammad Hassan: wealth management, financial markets, and founder of RAFAAH.ai. On air across Al Jazeera, Al Arabiya, CNBC Arabia, Azhari TV, and Extra News.',
+      ogAlt: 'Mohammad Hassan — Wealth Management | Financial Markets | Founder of RAFAAH.ai',
     },
     skip: 'Skip to content',
     newTab: 'opens in a new tab',
@@ -187,10 +187,10 @@ export const copy = {
     htmlLang: 'ar',
     ogLocale: 'ar_AR',
     meta: {
-      title: 'محمد حسن — معلّق مالي',
+      title: 'محمد حسن — إدارة الثروات | الأسواق المالية | مؤسس رفاهـ',
       description:
-        'محمد حسن معلّق مالي ومثقّف استثماري، ومؤسس تطبيق رفاهـ لتتبع الثروة. ظهر على الجزيرة والعربية وCNBC عربية وقناة أزهري وإكسترا نيوز.',
-      ogAlt: 'محمد حسن، معلّق مالي ومؤسس تطبيق رفاهـ',
+        'محمد حسن: إدارة الثروات والأسواق المالية، ومؤسس تطبيق رفاهـ لتتبع الثروة. ظهر على الجزيرة والعربية وCNBC عربية وقناة أزهري وإكسترا نيوز.',
+      ogAlt: 'محمد حسن — إدارة الثروات | الأسواق المالية | مؤسس رفاهـ',
     },
     skip: 'تخطَّ إلى المحتوى',
     newTab: 'يُفتح في نافذة جديدة',
