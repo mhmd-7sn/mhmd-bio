@@ -65,8 +65,10 @@ export function initBridge(): void {
     void import('./bridge-scene').then(({ mountBridgeScene }) => {
       scene = mountBridgeScene(canvas, {
         reduced,
-        rtl: document.documentElement.dir === 'rtl',
-        labels: { anxiety: stage.dataset.anxiety ?? '', freedom: stage.dataset.freedom ?? '' },
+        labels: {
+          anxiety: stage.querySelector<HTMLElement>('[data-end="anxiety"]'),
+          freedom: stage.querySelector<HTMLElement>('[data-end="freedom"]'),
+        },
       });
       if (scene) {
         stage.dataset.mode = 'webgl';
