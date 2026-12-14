@@ -332,9 +332,31 @@ html[lang="ar"] .p-feature h3 {
 }
 
 .p-icon-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.14rem;
+  line-height: 1;
   font-weight: 700;
-  font-size: 0.95rem;
-  letter-spacing: 0.02em;
+}
+
+.p-icon-text [lang="en"] {
+  font-family: Outfit, "Segoe UI", sans-serif;
+  font-size: 0.8rem;
+}
+
+.p-icon-text [lang="ar"] {
+  font-family: "IBM Plex Sans Arabic", sans-serif;
+  font-size: 0.88rem;
+  transform: translateY(-0.08em);
+}
+
+.p-icon-slash {
+  width: 1px;
+  height: 0.75rem;
+  background: currentColor;
+  opacity: 0.5;
+  transform: rotate(20deg);
 }
 
 /* Visual panels at the top of each card */
