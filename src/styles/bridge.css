@@ -7,12 +7,25 @@
   height: 100lvh; /* large viewport: no resize when the phone's URL bar hides */
   z-index: 0;
   pointer-events: none;
+  /* The sky starts cold and stormy (financial anxiety)… */
   background:
-    radial-gradient(130% 55% at 50% 30%, rgba(216, 166, 73, 0.16), transparent 62%),
-    linear-gradient(180deg, #000f0a 0%, #001a11 48%, #002419 100%);
+    radial-gradient(120% 50% at 50% 8%, rgba(120, 140, 170, 0.14), transparent 60%),
+    linear-gradient(180deg, #060d16 0%, #0a1a22 50%, #062019 100%);
+}
+
+/* …and warms into a sunrise as the bridge is built (financial freedom). --warm is set by the scene, 0 → 1. */
+.bridge-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: var(--warm, 0);
+  background:
+    radial-gradient(90% 42% at 50% 46%, rgba(255, 200, 110, 0.55), transparent 70%),
+    linear-gradient(180deg, #0d2238 0%, #5b4a3a 40%, #c98a45 56%, #3b2a16 74%, #10231a 100%);
 }
 
 .bridge-stage canvas {
+  position: relative;
   display: block;
   width: 100%;
   height: 100%;

@@ -18,6 +18,7 @@ export interface BridgeCopy {
   scroll: string;
   stepOf: (n: number) => string;
   hudLabel: string;
+  ends: { anxiety: string; freedom: string };
   steps: BridgeStep[];
   outro: {
     kicker: string;
@@ -44,10 +45,11 @@ export const bridge: Record<Locale, BridgeCopy> = {
     description:
       'The BRIDGE: Mohammad Hassan’s six-step method for building sustainable wealth. Baseline, Reserve, Identify Risk, Define Goals, Generate Portfolio, Execute Cash Flow.',
     kicker: 'From the book · How to Build Sustainable Wealth',
-    lede: 'Six steps, in order, from where you are to where you want to be. Like any real bridge, it can’t stand without its foundation, and you can’t build the fifth pillar before the first.',
+    lede: 'Six steps, in order, that take you from financial anxiety to financial freedom. Like any real bridge, it can’t stand without its foundation, and you can’t build the fifth pillar before the first.',
     scroll: 'Scroll to build the bridge',
     stepOf: (n) => `Step ${n} of 6`,
     hudLabel: 'BRIDGE steps',
+    ends: { anxiety: 'Financial anxiety', freedom: 'Financial freedom' },
     steps: [
       {
         letter: 'B',
@@ -119,10 +121,11 @@ export const bridge: Record<Locale, BridgeCopy> = {
     description:
       'The BRIDGE: منهجية محمد حسن في ست خطوات لبناء ثروة مستدامة. الفحص المالي، صندوق الطوارئ، تقييم المخاطر، تحديد الأهداف، بناء المحفظة، والتدفق النقدي.',
     kicker: 'من كتاب · كيف تبني ثروة مستدامة',
-    lede: 'ست مراحل متسلسلة، تأخذك من حيث أنت الآن إلى حيث تريد أن تكون. وكأي جسر حقيقي، لا يصمد بغير أساس، ولا يمكنك أن تبني العمود الخامس قبل الأول.',
+    lede: 'ست مراحل متسلسلة، تعبر بك من القلق المالي إلى الحرية المالية. وكأي جسر حقيقي، لا يصمد بغير أساس، ولا يمكنك أن تبني العمود الخامس قبل الأول.',
     scroll: 'مرّر لتبني الجسر',
     stepOf: (n) => `الخطوة ${n} من 6`,
     hudLabel: 'خطوات BRIDGE',
+    ends: { anxiety: 'القلق المالي', freedom: 'الحرية المالية' },
     steps: [
       {
         letter: 'B',

@@ -21,7 +21,13 @@ const otherHref = locale === 'en' ? paths.ar : paths.en;
   <a class="skip" href="#content">{copy.skip}</a>
   <SiteHeader copy={copy} otherHref={otherHref} current="bridge" />
 
-  <div class="bridge-stage" data-mode="static" aria-hidden="true">
+  <div
+    class="bridge-stage"
+    data-mode="static"
+    data-anxiety={b.ends.anxiety}
+    data-freedom={b.ends.freedom}
+    aria-hidden="true"
+  >
     <canvas id="bridge-canvas"></canvas>
   </div>
 

@@ -63,7 +63,11 @@ export function initBridge(): void {
 
   if (stage && canvas && hasWebGL()) {
     void import('./bridge-scene').then(({ mountBridgeScene }) => {
-      scene = mountBridgeScene(canvas, { reduced });
+      scene = mountBridgeScene(canvas, {
+        reduced,
+        rtl: document.documentElement.dir === 'rtl',
+        labels: { anxiety: stage.dataset.anxiety ?? '', freedom: stage.dataset.freedom ?? '' },
+      });
       if (scene) {
         stage.dataset.mode = 'webgl';
         if (isPinned) scene.jump(pinned);
