@@ -16,7 +16,7 @@ export interface SiteCopy {
   meta: { title: string; description: string; ogAlt: string };
   skip: string;
   newTab: string;
-  nav: { topics: string; onAir: string; rafaah: string; bridge: string; langLabel: string };
+  nav: { topics: string; onAir: string; rafaah: string; bridge: string; plugin: string; langLabel: string };
   hero: {
     first: string;
     last: string;
@@ -54,7 +54,7 @@ export interface SiteCopy {
     title: string;
     items: { name: string; detail: string; logo: string; logoAlt: string; width: number; height: number }[];
   };
-  footer: { rights: string; x: string; rafaah: string; bridge: string; terms: string; privacy: string; support: string };
+  footer: { rights: string; x: string; rafaah: string; bridge: string; plugin: string; terms: string; privacy: string; support: string };
 }
 
 const xUrl = 'https://x.com/mhmd7sn';
@@ -81,6 +81,7 @@ export const copy = {
       onAir: 'On air',
       rafaah: 'RAFAAH',
       bridge: 'BRIDGE',
+      plugin: 'Plugin',
       langLabel: 'العربية',
     },
     hero: {
@@ -178,6 +179,7 @@ export const copy = {
       x: 'Follow on X',
       rafaah: 'RAFAAH.ai',
       bridge: 'BRIDGE',
+      plugin: 'ChatGPT plugin',
       terms: 'Terms',
       privacy: 'Privacy',
       support: 'Support',
@@ -201,6 +203,7 @@ export const copy = {
       onAir: 'على الهواء',
       rafaah: 'رفاه',
       bridge: 'BRIDGE',
+      plugin: 'الإضافة',
       langLabel: 'English',
     },
     hero: {
@@ -282,6 +285,7 @@ export const copy = {
       x: 'تابعني على X',
       rafaah: 'رفاهـ',
       bridge: 'BRIDGE',
+      plugin: 'إضافة ChatGPT',
       terms: 'الشروط',
       privacy: 'الخصوصية',
       support: 'الدعم',

@@ -1,0 +1,302 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import { copy as siteCopy, type Locale } from '../content/i18n';
+import { plugin, pluginChatUrl } from '../content/plugin';
+import '../styles/plugin.css';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = siteCopy[locale];
+const p = plugin[locale];
+const prefix = locale === 'en' ? '/' : '/ar/';
+const paths = { en: '/plugin/', ar: '/ar/plugin/' };
+const otherHref = locale === 'en' ? paths.ar : paths.en;
+const letters = ['B', 'R', 'I', 'D', 'G', 'E'];
+const otherDir = p.chat.askOtherLang === 'ar' ? 'rtl' : 'ltr';
+---
+
+<Base copy={copy} title={p.title} description={p.description} paths={paths}>
+  <a class="skip" href="#content">{copy.skip}</a>
+  <SiteHeader copy={copy} otherHref={otherHref} current="plugin" />
+
+  <main id="content" class="plugin">
+    <!-- Hero: what it is, and what talking to it looks like -->
+    <section class="p-hero" aria-labelledby="p-title">
+      <div class="p-hero-bg" aria-hidden="true"></div>
+      <div class="wrap p-hero-grid">
+        <div class="p-hero-copy">
+          <p class="p-kicker">{p.kicker}</p>
+          <h1 class="display" id="p-title">{p.heading}</h1>
+          <p class="p-lede">
+            {p.intro.before}<a href={`${prefix}BRIDGE/`} lang="en">{p.intro.link}</a>{p.intro.after}
+          </p>
+          <p class="p-publisher">
+            {p.publisher.before}<strong lang="en">{p.publisher.name}</strong>{p.publisher.after}
+          </p>
+          <div class="p-cta">
+            <a class="btn btn-gold" href={pluginChatUrl} target="_blank" rel="noopener noreferrer">
+              {p.cta} <span class="arrow" aria-hidden="true">→</span>
+              <span class="sr-only"> ({copy.newTab})</span>
+            </a>
+            <a class="btn btn-ghost" href="#features">{p.secondary}</a>
+          </div>
+          <p class="p-cta-hint">{p.ctaHint}</p>
+        </div>
+
+        <figure class="p-chat" aria-label={p.chat.label}>
+          <div class="p-chat-bar">
+            <img src="/icons/icon-192.png" width="32" height="32" alt="" />
+            <span class="p-chat-name" lang="en">{p.chat.name}</span>
+            <span class="p-chat-tag">{p.chat.label}</span>
+          </div>
+          <div class="p-chat-body">
+            <p class="p-msg p-msg-you" style="--d: 0.25s"><span class="sr-only">{p.chat.you}: </span>{p.chat.ask}</p>
+            <div class="p-msg p-msg-bot" style="--d: 1.05s">
+              <img src="/icons/icon-192.png" width="28" height="28" alt="" />
+              <div>
+                <ol class="p-bridge-row" dir="ltr" aria-hidden="true">
+                  {letters.map((l, i) => <li class:list={{ 'is-on': i === 0 }}>{l}</li>)}
+                </ol>
+                <p>{p.chat.reply}</p>
+                <ul>
+                  {p.chat.replyPoints.map((point) => <li>{point}</li>)}
+                </ul>
+                <p class="p-msg-note">{p.chat.replyNote}</p>
+              </div>
+            </div>
+            <p class="p-msg p-msg-you" style="--d: 2.1s" lang={p.chat.askOtherLang} dir={otherDir}>{p.chat.askOther}</p>
+            <div class="p-msg p-typing" style="--d: 2.7s" aria-hidden="true"><span></span><span></span><span></span></div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- What you can do -->
+    <section class="section p-features" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <h2 class="display p-section-title" id="features-title" data-reveal>{p.features.title}</h2>
+        <div class="p-feature-grid">
+          <article class="p-feature" data-reveal>
+            <div class="p-visual p-visual-plan" aria-hidden="true">
+              {
+                p.features.plan.rows.map((row, i) => (
+                  <div class="p-plan-row" style={`--w: ${row.width}%; --i: ${i}`}>
+                    <span class="p-plan-label">{row.label}</span>
+                    <span class="p-plan-track"><span class="p-plan-bar" /></span>
+                    <span class="p-plan-span">{row.span}</span>
+                  </div>
+                ))
+              }
+              <div class="p-plan-monthly">
+                <span class="p-coins"><i></i><i></i><i></i></span>
+                {p.features.plan.monthly}
+              </div>
+            </div>
+            <div class="p-feature-head">
+              <span class="p-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M6 15l4-4 3 3 5-6" /><circle cx="18" cy="8" r="1.4" /></svg>
+              </span>
+              <h3>{p.features.plan.title}</h3>
+            </div>
+            <p>{p.features.plan.text}</p>
+          </article>
+
+          <article class="p-feature" data-reveal>
+            <div class="p-visual p-visual-risk" aria-hidden="true">
+              <div class="p-meter" style="--v: 72%">
+                <span>{p.features.risk.capacity}</span>
+                <span class="p-meter-track"><span class="p-meter-fill" /></span>
+              </div>
+              <div class="p-meter p-meter-alt" style="--v: 48%">
+                <span>{p.features.risk.willingness}</span>
+                <span class="p-meter-track"><span class="p-meter-fill" /></span>
+              </div>
+              <div class="p-meter p-meter-fit" style="--v: 48%">
+                <span>{p.features.risk.fit}</span>
+                <span class="p-meter-track"><span class="p-meter-fill" /></span>
+              </div>
+            </div>
+            <div class="p-feature-head">
+              <span class="p-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0" /><path d="M12 16l4-5" /><circle cx="12" cy="16" r="1.3" /></svg>
+              </span>
+              <h3>{p.features.risk.title}</h3>
+            </div>
+            <p>{p.features.risk.text}</p>
+          </article>
+
+          <article class="p-feature" data-reveal>
+            <div class="p-visual p-visual-invest" aria-hidden="true">
+              <svg class="p-spark" viewBox="0 0 240 70" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="p-spark-fill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#d8a649" stop-opacity="0.35" />
+                    <stop offset="1" stop-color="#d8a649" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <path class="p-spark-area" d="M0 30 L30 24 L55 28 L80 18 L105 22 L125 50 L145 56 L165 44 L190 38 L215 26 L240 16 L240 70 L0 70 Z" />
+                <path class="p-spark-line" d="M0 30 L30 24 L55 28 L80 18 L105 22 L125 50 L145 56 L165 44 L190 38 L215 26 L240 16" />
+                <circle class="p-spark-dot" cx="145" cy="56" r="4" />
+              </svg>
+              <ul class="p-chips">
+                {p.features.invest.chips.map((chip) => <li>{chip}</li>)}
+              </ul>
+            </div>
+            <div class="p-feature-head">
+              <span class="p-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" /><path d="M15 15l5 5M7.5 12l2-2 1.5 1.5L13.5 9" /></svg>
+              </span>
+              <h3>{p.features.invest.title}</h3>
+            </div>
+            <p>{p.features.invest.text}</p>
+          </article>
+
+          <article class="p-feature" data-reveal>
+            <div class="p-visual p-visual-lang" aria-hidden="true">
+              {
+                p.features.language.pairs.map(([en, ar], i) => (
+                  <div class="p-pair" style={`--i: ${i}`}>
+                    <span lang="en" dir="ltr">{en}</span>
+                    <span class="p-pair-swap">⇄</span>
+                    <span lang="ar" dir="rtl">{ar}</span>
+                  </div>
+                ))
+              }
+            </div>
+            <div class="p-feature-head">
+              <span class="p-icon p-icon-text" lang="ar">
+                <span lang="en">A</span>ع
+              </span>
+              <h3>{p.features.language.title}</h3>
+            </div>
+            <p>{p.features.language.text}</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Getting started -->
+    <section class="section p-start" aria-labelledby="start-title">
+      <div class="wrap p-start-grid">
+        <div data-reveal>
+          <h2 class="display p-section-title" id="start-title">{p.start.title}</h2>
+          <p class="p-start-text">{p.start.text}</p>
+          <p class="p-prompts-label">{p.start.promptsLabel}</p>
+          <ul class="p-prompts">
+            {
+              p.start.prompts.map((prompt) => (
+                <li>
+                  <button type="button" data-prompt={`@mhmd7sn ${prompt}`} data-copied={p.start.copied}>
+                    <span class="p-prompt-at" lang="en" dir="ltr">@mhmd7sn</span>
+                    <span class="p-prompt-text">{prompt}</span>
+                    <span class="p-prompt-state" aria-live="polite"></span>
+                  </button>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <ol class="p-steps" data-reveal>
+          {
+            p.start.steps.map((step, i) => (
+              <li>
+                <span class="p-step-num">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- Limits -->
+    <section class="section p-limits" aria-labelledby="limits-title">
+      <div class="wrap">
+        <div class="p-limits-card" data-reveal>
+          <div class="p-limits-head">
+            <span class="p-icon p-icon-shield">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z" /><path d="M12 8v5M12 16v.5" /></svg>
+            </span>
+            <div>
+              <h2 class="display" id="limits-title">{p.limits.title}</h2>
+              <p>{p.limits.lead}</p>
+            </div>
+          </div>
+          <ul class="p-limits-list">
+            {p.limits.points.map((point) => <li>{point}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support -->
+    <section class="p-support" aria-labelledby="support-title">
+      <div class="wrap p-support-inner" data-reveal>
+        <h2 class="display" id="support-title">{p.support.title}</h2>
+        <a class="btn btn-gold" href={`${prefix}support/`}>{p.support.cta} <span class="arrow" aria-hidden="true">→</span></a>
+        <p class="p-support-links">
+          <a href={`${prefix}terms/`}>{p.support.terms}</a>
+          <span aria-hidden="true">·</span>
+          <a href={`${prefix}privacy/`}>{p.support.privacy}</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter copy={copy} />
+</Base>
+
+<script>
+  // Tap a starter prompt to copy it.
+  document.querySelectorAll<HTMLButtonElement>('[data-prompt]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const text = button.dataset.prompt ?? '';
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.append(area);
+        area.select();
+        document.execCommand('copy');
+        area.remove();
+      }
+      const state = button.querySelector('.p-prompt-state');
+      button.classList.add('is-copied');
+      if (state) state.textContent = button.dataset.copied ?? '';
+      window.setTimeout(() => {
+        button.classList.remove('is-copied');
+        if (state) state.textContent = '';
+      }, 1800);
+    });
+  });
+
+  // Feature visuals animate in once they're on screen.
+  const visuals = document.querySelectorAll<HTMLElement>('.p-visual');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.35 },
+    );
+    visuals.forEach((el) => io.observe(el));
+  } else {
+    visuals.forEach((el) => el.classList.add('is-in'));
+  }
+</script>

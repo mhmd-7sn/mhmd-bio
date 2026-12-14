@@ -800,7 +800,7 @@ html[lang="ar"] .cred h3 {
 }
 
 @media (max-width: 860px) {
-  .nav-links a:not(.lang a):not(.nav-bridge) {
+  .nav-links a:not(.lang a):not(.nav-bridge):not(.nav-plugin) {
     display: none;
   }
 
@@ -985,4 +985,29 @@ html[lang="ar"] .legal-kicker {
   background: var(--gold);
   border-color: var(--gold);
   color: var(--bg-deep);
+}
+
+/* Plugin link: stays on phones next to the BRIDGE pill */
+.nav-links a.nav-plugin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1rem;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.nav-plugin-at {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.nav-links a.nav-plugin:hover,
+.nav-links a.nav-plugin[aria-current="page"] {
+  color: var(--gold-soft);
+}
+
+@media (max-width: 860px) {
+  .nav-links {
+    gap: 0.9rem;
+  }
 }

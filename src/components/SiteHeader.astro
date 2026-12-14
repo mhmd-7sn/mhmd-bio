@@ -5,7 +5,7 @@ interface Props {
   copy: SiteCopy;
   /** Path of this page in the other language. */
   otherHref: string;
-  current?: 'home' | 'bridge' | 'other';
+  current?: 'home' | 'bridge' | 'plugin' | 'other';
   solid?: boolean;
 }
 
@@ -26,6 +26,9 @@ const sectionBase = onHome ? '' : home;
     <a href={`${sectionBase}#rafaah`}>{copy.nav.rafaah}</a>
     <a class="nav-bridge" href={`${home}BRIDGE/`} lang="en" aria-current={current === 'bridge' ? 'page' : undefined}>
       {copy.nav.bridge}
+    </a>
+    <a class="nav-plugin" href={`${home}plugin/`} aria-current={current === 'plugin' ? 'page' : undefined}>
+      <span class="nav-plugin-at" aria-hidden="true">@</span>{copy.nav.plugin}
     </a>
     <span class="lang">
       {
