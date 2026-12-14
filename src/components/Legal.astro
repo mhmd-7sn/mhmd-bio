@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
 import { copy as siteCopy, type Locale } from '../content/i18n';
 import { legal, legalUi, supportEmail, type LegalSlug } from '../content/legal';
 
@@ -21,32 +23,7 @@ const mailto = `mailto:${supportEmail}?subject=${encodeURIComponent(ui.emailSubj
 
 <Base copy={copy} title={page.title} description={page.description} paths={paths}>
   <a class="skip" href="#content">{copy.skip}</a>
-  <header class="site-header is-scrolled">
-    <a class="brand" href={prefix}>
-      <img src="/icons/icon-192.png" width="36" height="36" alt="" />
-      <span>{locale === 'ar' ? 'محمد حسن' : 'Mohammad Hassan'}</span>
-    </a>
-    <nav class="nav-links" aria-label={locale === 'ar' ? 'التنقل' : 'Primary'}>
-      {slugs.map((s) => (
-        <a href={`${prefix}${s}/`} aria-current={s === slug ? 'page' : undefined}>{ui.nav[s]}</a>
-      ))}
-      <span class="lang">
-        {
-          locale === 'en' ? (
-            <>
-              <span lang="en" aria-current="true">EN</span>
-              <a href={otherHref} hreflang="ar" lang="ar" aria-label={copy.nav.langLabel}>ع</a>
-            </>
-          ) : (
-            <>
-              <a href={otherHref} hreflang="en" lang="en" aria-label={copy.nav.langLabel}>EN</a>
-              <span lang="ar" aria-current="true">ع</span>
-            </>
-          )
-        }
-      </span>
-    </nav>
-  </header>
+  <SiteHeader copy={copy} otherHref={otherHref} solid />
 
   <main id="content" class="legal">
     <div class="wrap legal-wrap">
@@ -69,12 +46,5 @@ const mailto = `mailto:${supportEmail}?subject=${encodeURIComponent(ui.emailSubj
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <p>{copy.footer.rights}</p>
-      <nav class="footer-nav" aria-label={locale === 'ar' ? 'تذييل' : 'Footer'}>
-        {slugs.map((s) => <a href={`${prefix}${s}/`}>{ui.nav[s]}</a>)}
-      </nav>
-    </div>
-  </footer>
+  <SiteFooter copy={copy} />
 </Base>

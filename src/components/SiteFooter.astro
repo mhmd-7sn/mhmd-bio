@@ -1,0 +1,30 @@
+---
+import { links, type SiteCopy } from '../content/i18n';
+
+interface Props {
+  copy: SiteCopy;
+}
+
+const { copy } = Astro.props;
+const home = copy.locale === 'en' ? '/' : '/ar/';
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>{copy.footer.rights}</p>
+    <nav class="footer-nav" aria-label={copy.locale === 'ar' ? 'تذييل' : 'Footer'}>
+      <a href={`${home}BRIDGE/`} lang="en">{copy.footer.bridge}</a>
+      <a href={links.x} target="_blank" rel="noopener noreferrer me">
+        {copy.footer.x}
+        <span class="sr-only"> ({copy.newTab})</span>
+      </a>
+      <a href={links.rafaah} target="_blank" rel="noopener noreferrer">
+        {copy.footer.rafaah}
+        <span class="sr-only"> ({copy.newTab})</span>
+      </a>
+      <a href={`${home}terms/`}>{copy.footer.terms}</a>
+      <a href={`${home}privacy/`}>{copy.footer.privacy}</a>
+      <a href={`${home}support/`}>{copy.footer.support}</a>
+    </nav>
+  </div>
+</footer>

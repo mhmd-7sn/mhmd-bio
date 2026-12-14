@@ -16,7 +16,7 @@ export interface SiteCopy {
   meta: { title: string; description: string; ogAlt: string };
   skip: string;
   newTab: string;
-  nav: { topics: string; onAir: string; rafaah: string; langLabel: string };
+  nav: { topics: string; onAir: string; rafaah: string; bridge: string; langLabel: string };
   hero: {
     first: string;
     last: string;
@@ -54,7 +54,7 @@ export interface SiteCopy {
     title: string;
     items: { name: string; detail: string; logo: string; logoAlt: string; width: number; height: number }[];
   };
-  footer: { rights: string; x: string; rafaah: string; terms: string; privacy: string; support: string };
+  footer: { rights: string; x: string; rafaah: string; bridge: string; terms: string; privacy: string; support: string };
 }
 
 const xUrl = 'https://x.com/mhmd7sn';
@@ -80,6 +80,7 @@ export const copy = {
       topics: 'Topics',
       onAir: 'On air',
       rafaah: 'RAFAAH',
+      bridge: 'BRIDGE',
       langLabel: 'العربية',
     },
     hero: {
@@ -176,6 +177,7 @@ export const copy = {
       rights: '© 2026 Mohammad Hassan',
       x: 'Follow on X',
       rafaah: 'RAFAAH.ai',
+      bridge: 'BRIDGE',
       terms: 'Terms',
       privacy: 'Privacy',
       support: 'Support',
@@ -198,6 +200,7 @@ export const copy = {
       topics: 'المحاور',
       onAir: 'على الهواء',
       rafaah: 'رفاه',
+      bridge: 'BRIDGE',
       langLabel: 'English',
     },
     hero: {
@@ -278,6 +281,7 @@ export const copy = {
       rights: '© 2026 محمد حسن',
       x: 'تابعني على X',
       rafaah: 'رفاهـ',
+      bridge: 'BRIDGE',
       terms: 'الشروط',
       privacy: 'الخصوصية',
       support: 'الدعم',

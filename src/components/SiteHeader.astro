@@ -1,0 +1,50 @@
+---
+import type { SiteCopy } from '../content/i18n';
+
+interface Props {
+  copy: SiteCopy;
+  /** Path of this page in the other language. */
+  otherHref: string;
+  current?: 'home' | 'bridge' | 'other';
+  solid?: boolean;
+}
+
+const { copy, otherHref, current = 'other', solid = false } = Astro.props;
+const home = copy.locale === 'en' ? '/' : '/ar/';
+const onHome = current === 'home';
+const sectionBase = onHome ? '' : home;
+---
+
+<header class:list={['site-header', { 'is-scrolled': solid }]}>
+  <a class="brand" href={onHome ? '#top' : home}>
+    <img src="/icons/icon-192.png" width="36" height="36" alt="" />
+    <span>{copy.locale === 'ar' ? 'محمد حسن' : 'Mohammad Hassan'}</span>
+  </a>
+  <nav class="nav-links" aria-label={copy.locale === 'ar' ? 'التنقل' : 'Primary'}>
+    <a href={`${sectionBase}#topics`}>{copy.nav.topics}</a>
+    <a href={`${sectionBase}#on-air`}>{copy.nav.onAir}</a>
+    <a href={`${sectionBase}#rafaah`}>{copy.nav.rafaah}</a>
+    <a class="nav-bridge" href={`${home}BRIDGE/`} lang="en" aria-current={current === 'bridge' ? 'page' : undefined}>
+      {copy.nav.bridge}
+    </a>
+    <span class="lang">
+      {
+        copy.locale === 'en' ? (
+          <>
+            <span lang="en" aria-current="true">EN</span>
+            <a href={otherHref} hreflang="ar" lang="ar" data-lang-switch={onHome ? '' : undefined} aria-label={copy.nav.langLabel}>
+              ع
+            </a>
+          </>
+        ) : (
+          <>
+            <a href={otherHref} hreflang="en" lang="en" data-lang-switch={onHome ? '' : undefined} aria-label={copy.nav.langLabel}>
+              EN
+            </a>
+            <span lang="ar" aria-current="true">ع</span>
+          </>
+        )
+      }
+    </span>
+  </nav>
+</header>

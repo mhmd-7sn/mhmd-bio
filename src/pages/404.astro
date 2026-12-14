@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { copy as siteCopy } from '../content/i18n';
+
+const copy = siteCopy.en;
+---
+
+<Base copy={copy} title="Page not found — Mohammad Hassan" description="This page does not exist.">
+  <script is:inline>
+    // Paths are case-sensitive on the host: send /bridge, /Bridge, /ar/bridge… to the real page.
+    (function () {
+      var p = location.pathname.replace(/\/+$/, '').toLowerCase();
+      if (p === '/bridge') location.replace('/BRIDGE/' + location.hash);
+      else if (p === '/ar/bridge') location.replace('/ar/BRIDGE/' + location.hash);
+    })();
+  </script>
+  <SiteHeader copy={copy} otherHref="/ar/" solid />
+  <main id="content" class="legal">
+    <div class="wrap legal-wrap">
+      <p class="legal-kicker">404</p>
+      <h1 class="display">Page not found</h1>
+      <p class="legal-intro">This page doesn’t exist. Try the home page or The BRIDGE.</p>
+      <div class="legal-actions">
+        <a class="btn btn-gold" href="/BRIDGE/">The BRIDGE <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="/">Home</a>
+      </div>
+    </div>
+  </main>
+  <SiteFooter copy={copy} />
+</Base>

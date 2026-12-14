@@ -1,0 +1,117 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import { copy as siteCopy, type Locale } from '../content/i18n';
+import { bridge, bridgeAppUrl } from '../content/bridge';
+import '../styles/bridge.css';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = siteCopy[locale];
+const b = bridge[locale];
+const paths = { en: '/BRIDGE/', ar: '/ar/BRIDGE/' };
+const otherHref = locale === 'en' ? paths.ar : paths.en;
+---
+
+<Base copy={copy} title={b.title} description={b.description} paths={paths}>
+  <a class="skip" href="#content">{copy.skip}</a>
+  <SiteHeader copy={copy} otherHref={otherHref} current="bridge" />
+
+  <div class="bridge-stage" data-mode="static" aria-hidden="true">
+    <canvas id="bridge-canvas"></canvas>
+  </div>
+
+  <nav class="bridge-hud" aria-label={b.hudLabel} dir="ltr">
+    {
+      b.steps.map((step, i) => (
+        <a href={`#step-${i + 1}`} data-hud={i + 1} aria-label={`${step.letter} — ${step.name}`}>
+          {step.letter}
+        </a>
+      ))
+    }
+  </nav>
+
+  <main id="content" class="bridge-main">
+    <section class="b-intro" id="top" data-s>
+      <div class="b-intro-inner">
+        <p class="b-kicker">{b.kicker}</p>
+        <h1 class="b-title" lang="en" dir="ltr"><span>The</span> BRIDGE</h1>
+        <p class="b-lede">{b.lede}</p>
+        <ol class="b-chips" dir="ltr">
+          {
+            b.steps.map((step) => (
+              <li lang="en"><strong>{step.letter}</strong>{step.name.slice(1)}</li>
+            ))
+          }
+        </ol>
+        <a class="b-scroll" href="#step-1">
+          {b.scroll}
+          <span class="b-scroll-arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
+
+    {
+      b.steps.map((step, i) => (
+        <section class="b-step" id={`step-${i + 1}`} data-s aria-labelledby={`step-${i + 1}-name`}>
+          <article class="b-card">
+            <header class="b-card-head">
+              <span class="b-letter" aria-hidden="true">{step.letter}</span>
+              <div>
+                <p class="b-count">{b.stepOf(i + 1)}</p>
+                <h2 class="b-name" id={`step-${i + 1}-name`} lang="en">
+                  {step.name}
+                </h2>
+              </div>
+            </header>
+            <p class="b-tag">{step.tagline}</p>
+            <p class="b-text">{step.text}</p>
+            <ul class:list={['b-points', { 'b-points-assets': step.swatches }]}>
+              {step.points.map((point, j) => (
+                <li style={step.swatches ? `--swatch: ${step.swatches[j]}` : undefined}>{point}</li>
+              ))}
+            </ul>
+          </article>
+        </section>
+      ))
+    }
+
+    <section class="b-outro" id="complete" data-s aria-labelledby="outro-title">
+      <div class="b-outro-inner">
+        <p class="b-kicker">{b.outro.kicker}</p>
+        <h2 class="b-outro-title" id="outro-title">{b.outro.title}</h2>
+        <p class="b-outro-text">{b.outro.text}</p>
+        <div class="b-offer">
+          <p class="b-offer-title">{b.outro.offerTitle}</p>
+          <p class="b-offer-text">{b.outro.offerText}</p>
+          <div class="b-code-row">
+            <span class="b-code" lang="en">{b.outro.code}</span>
+            <button type="button" class="b-copy" data-copy={b.outro.code} data-label-copied={b.outro.copied}>
+              {b.outro.copy}
+            </button>
+          </div>
+          <a class="btn btn-gold" href={bridgeAppUrl} target="_blank" rel="noopener noreferrer">
+            {b.outro.cta}
+            <span class="arrow" aria-hidden="true">→</span>
+            <span class="sr-only"> ({copy.newTab})</span>
+          </a>
+        </div>
+        <a class="b-replay" href="#top">
+          {b.outro.replay}
+          <span aria-hidden="true">↑</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter copy={copy} />
+
+  <script>
+    import { initBridge } from '../scripts/bridge';
+    initBridge();
+  </script>
+</Base>

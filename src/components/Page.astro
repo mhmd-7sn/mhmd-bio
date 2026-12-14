@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Photo from './Photo.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
 import { links, type SiteCopy } from '../content/i18n';
 import suit from '../assets/suit-portrait.jpg';
 import cnbcPortrait from '../assets/cnbc-portrait.jpg';
@@ -14,7 +16,6 @@ interface Props {
 
 const { copy } = Astro.props;
 const otherHref = copy.locale === 'en' ? '/ar/' : '/';
-const prefix = copy.locale === 'en' ? '/' : '/ar/';
 const shots = {
   cnbc: cnbcOnAir,
   'azhari-air': azhariOnAir,
@@ -44,36 +45,7 @@ const shotSizes = {
 
 <Base copy={copy}>
   <a class="skip" href="#content">{copy.skip}</a>
-  <header class="site-header">
-    <a class="brand" href="#top">
-      <img src="/icons/icon-192.png" width="36" height="36" alt="" />
-      <span>{copy.locale === 'ar' ? 'محمد حسن' : 'Mohammad Hassan'}</span>
-    </a>
-    <nav class="nav-links" aria-label={copy.locale === 'ar' ? 'التنقل' : 'Primary'}>
-      <a href="#topics">{copy.nav.topics}</a>
-      <a href="#on-air">{copy.nav.onAir}</a>
-      <a href="#rafaah">{copy.nav.rafaah}</a>
-      <span class="lang">
-        {
-          copy.locale === 'en' ? (
-            <>
-              <span lang="en" aria-current="true">EN</span>
-              <a href={otherHref} hreflang="ar" lang="ar" data-lang-switch aria-label={copy.nav.langLabel}>
-                ع
-              </a>
-            </>
-          ) : (
-            <>
-              <a href={otherHref} hreflang="en" lang="en" data-lang-switch aria-label={copy.nav.langLabel}>
-                EN
-              </a>
-              <span lang="ar" aria-current="true">ع</span>
-            </>
-          )
-        }
-      </span>
-    </nav>
-  </header>
+  <SiteHeader copy={copy} otherHref={otherHref} current="home" />
 
   <main id="content">
     <section class="hero" id="hero" data-mode="static">
@@ -277,22 +249,5 @@ const shotSizes = {
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <p>{copy.footer.rights}</p>
-      <nav class="footer-nav" aria-label={copy.locale === 'ar' ? 'تذييل' : 'Footer'}>
-        <a href={links.x} target="_blank" rel="noopener noreferrer me">
-          {copy.footer.x}
-          <span class="sr-only"> ({copy.newTab})</span>
-        </a>
-        <a href={links.rafaah} target="_blank" rel="noopener noreferrer">
-          {copy.footer.rafaah}
-          <span class="sr-only"> ({copy.newTab})</span>
-        </a>
-        <a href={`${prefix}terms/`}>{copy.footer.terms}</a>
-        <a href={`${prefix}privacy/`}>{copy.footer.privacy}</a>
-        <a href={`${prefix}support/`}>{copy.footer.support}</a>
-      </nav>
-    </div>
-  </footer>
+  <SiteFooter copy={copy} />
 </Base>

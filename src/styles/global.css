@@ -800,7 +800,7 @@ html[lang="ar"] .cred h3 {
 }
 
 @media (max-width: 860px) {
-  .nav-links a:not(.lang a) {
+  .nav-links a:not(.lang a):not(.nav-bridge) {
     display: none;
   }
 
@@ -963,4 +963,26 @@ html[lang="ar"] .legal-kicker {
 
 .nav-links a[aria-current="page"] {
   color: var(--gold);
+}
+
+/* BRIDGE pill in the header: the one nav link that stays on phones */
+.nav-links a.nav-bridge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.32rem 0.8rem;
+  border: 1px solid rgba(216, 166, 73, 0.7);
+  border-radius: 999px;
+  color: var(--gold-soft);
+  font-family: Outfit, "Segoe UI", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+}
+
+.nav-links a.nav-bridge:hover,
+.nav-links a.nav-bridge[aria-current="page"] {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--bg-deep);
 }
